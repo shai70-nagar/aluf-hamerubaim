@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>אלוף המתמטיקה – כיתה ה׳</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#eff6ff;--gold:#fbbf24;--green:#15803d;--red:#b91c1c;--ink:#172033;--muted:#64748b;--line:#dbe4ef}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#eaf2ff,#f8fafc 420px);font-family:Arial,"Noto Sans Hebrew",sans-serif;color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;text-align:center;padding:25px 15px}header h1{font-size:clamp(1.8rem,5vw,2.8rem);margin:0}header p{margin:5px 0;color:#dbeafe}
+nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;position:sticky;top:0;background:white;padding:10px;z-index:4;box-shadow:0 3px 14px #17255418}
+button{font:inherit;border:0;border-radius:12px;padding:10px 15px;font-weight:bold;cursor:pointer;background:#e8eef8;color:var(--navy)}
+nav button.active,.primary{background:var(--blue);color:white}.gold{background:var(--gold);color:#422006}.green{background:var(--green);color:white}
+main{max-width:1050px;margin:22px auto;padding:0 14px 50px}.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:clamp(16px,3vw,25px);margin-bottom:16px;box-shadow:0 8px 25px #1725540b}
+h2{margin:0 0 10px;color:var(--navy)}h3{margin:0 0 8px;color:#1d4ed8}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{border:1px solid var(--line);border-radius:15px;padding:15px;background:#fcfdff}.tile p{margin:6px 0}.callout{background:var(--sky);border-right:4px solid var(--blue);padding:12px 15px;border-radius:10px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#eff6ff;border-radius:13px;text-align:center;padding:12px}.stat b{display:block;font-size:1.5rem;color:var(--blue)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.hidden{display:none!important}.bar{height:9px;background:#e5eaf1;border-radius:99px;overflow:hidden;margin:12px 0}.bar span{display:block;height:100%;background:var(--gold);width:0}
+.q{font-size:1.2rem;font-weight:bold;margin:16px 0}.answers{display:grid;gap:9px}.answer{width:100%;text-align:right;background:#f1f5f9;border:2px solid transparent;color:var(--ink);font-weight:normal}.answer.correct{background:#dcfce7;border-color:var(--green)}.answer.wrong{background:#fee2e2;border-color:var(--red)}.answer:disabled{opacity:1}
+.feedback{padding:13px;border-radius:12px;margin-top:12px}.good{background:#dcfce7;color:#14532d}.bad{background:#fee2e2;color:#7f1d1d}
+input{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px;max-width:100%}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:.9rem}
+@media(max-width:560px){nav button{flex:1;padding:9px 6px;font-size:.88rem}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:span 2}}
+</style></head>
+<body>
+<header><h1>🏆 אלוף המתמטיקה</h1><p>לומדים • מתרגלים • משחקים • מצליחים | כיתה ה׳</p></header>
+<nav>
+<button class="active" data-page="home">ראשי</button><button data-page="learn">לומדים</button><button data-page="practice">תרגול</button><button data-page="game">משחק</button><button data-page="exam">מבחן מסכם</button>
+</nav>
+<main>
+<section id="home" class="page">
+<div class="panel">
+<h2>ברוכים הבאים לאקדמיית המתמטיקה! 🚀</h2>
+<p class="muted">מסע לימודי לכיתה ה׳: לומדים כל נושא בהדרגה, פותרים תרגילים, צוברים כוכבים ובודקים את הידע במבחן מסכם.</p>
+<div class="stats"><div class="stat"><b id="points">0</b>נקודות</div><div class="stat"><b id="done">0</b>נושאים שתורגלו</div><div class="stat"><b id="last">—</b>ציון מבחן אחרון</div></div>
+<div class="callout"><b>איך מתקדמים?</b><br>1. בוחרים נושא ולומדים את ההסבר.<br>2. פותרים תרגול ומקבלים הסבר לכל תשובה.<br>3. משחקים באתגר המעורב.<br>4. מסיימים במבחן מסכם עם ציון והמלצות.</div>
+<div class="actions"><button class="primary" onclick="page('learn')">מתחילים ללמוד ←</button><button class="gold" onclick="page('exam')">למבחן המסכם</button></div>
+</div>
+<div class="panel"><h2>📚 מפת הלמידה</h2><div class="grid" id="map"></div></div>
+</section>
+<section id="learn" class="page hidden"><div class="panel"><h2>מרכז הלמידה</h2><p class="muted">בחרו שיעור. קראו את ההסבר, עברו על הדוגמה ואז נסו תרגול קצר.</p><div class="grid" id="lessons"></div></div><div class="panel hidden" id="lessonView"></div></section>
+<section id="practice" class="page hidden"><div class="panel"><h2>תרגול לפי נושא ✏️</h2><p class="muted">בחרו תחום לתרגול ממוקד. בכל סבב 5 שאלות עם משוב והסברים.</p><div class="grid" id="practiceTopics"></div></div><div class="panel hidden" id="practiceQuiz"></div><div class="panel hidden" id="practiceResult"></div></section>
+<section id="game" class="page hidden"><div class="panel" id="gameStart"><h2>🎮 אתגר אלוף המתמטיקה</h2><p>10 שאלות מעורבות מכל תחומי הלימוד. על כל תשובה נכונה מקבלים 10 נקודות!</p><button class="primary" onclick="startQuiz('game')">מתחילים לשחק</button></div><div class="panel hidden" id="gameQuiz"></div><div class="panel hidden" id="gameResult"></div></section>
+<section id="exam" class="page hidden"><div class="panel" id="examStart"><h2>📝 מבחן מסכם – כיתה ה׳</h2><p>20 שאלות מכל תחומי הלימוד. מומלץ לפתור בלי עזרה. בסיום יוצגו ציון, פירוט והמלצות לחזרה.</p><div class="callout">משך מומלץ: 40–50 דקות. אפשר להשתמש בדף טיוטה. יש לקרוא היטב כל שאלה.</div><button class="gold" onclick="startQuiz('exam')">מתחילים מבחן</button></div><div class="panel hidden" id="examQuiz"></div><div class="panel hidden" id="examResult"></div></section>
+</main><footer>אלוף המתמטיקה · לומדים צעד אחר צעד ⭐</footer>
+<script>
+const topics=[
+{id:'natural',name:'מספרים טבעיים ופעולות',icon:'🔢',desc:'ערך ספרה, חיבור, חיסור, כפל, חילוק, אומדן וסדר פעולות.',
+explain:'במספר 483,205 הספרה 8 מייצגת 80,000 כי היא נמצאת במקום עשרות האלפים. בחיבור ובחיסור מסדרים ספרות לפי ערך המקום. בכפל אפשר לפרק: 24×13 = 24×10 + 24×3 = 312. בחילוק בודקים כמה פעמים המחלק נכנס במחולק. בסדר פעולות: סוגריים, כפל וחילוק, ואז חיבור וחיסור.',
+example:'דוגמה: 125×4 = 100×4 + 20×4 + 5×4 = 500. דוגמה לסדר פעולות: 6 + 3×4 = 6 + 12 = 18.',
+practice:[['מה ערך הספרה 7 במספר 372,410?',['7','70','7,000','70,000'],3,'הספרה 7 נמצאת במקום עשרות האלפים ולכן ערכה 70,000.'],['כמה הם 248+175?',['413','423','433','323'],1,'248+100=348, ועוד 75 הם 423.'],['כמה הם 36×12?',['362','432','412','462'],1,'36×12 = 36×10 + 36×2 = 360+72=432.'],['כמה הם 144÷12?',['10','11','12','14'],2,'12×12=144 ולכן התוצאה 12.'],['מה התוצאה: 8+4×5?',['60','28','40','24'],1,'מבצעים כפל לפני חיבור: 4×5=20 ואז 8+20=28.']]},
+{id:'fractions',name:'שברים פשוטים',icon:'🍕',desc:'מונה ומכנה, שברים שקולים, הרחבה, צמצום, השוואה ופעולות.',
+explain:'המכנה אומר לכמה חלקים שווים חולק השלם; המונה אומר כמה חלקים לקחנו. שברים שקולים מייצגים אותה כמות: 1/2 = 2/4. כדי להרחיב מכפילים מונה ומכנה באותו מספר; כדי לצמצם מחלקים את שניהם באותו מספר. בחיבור שברים בעלי מכנה שווה מחברים מונים ומשאירים את המכנה.',
+example:'דוגמה: 2/8 מצמצמים בחלוקה ל־2 ומקבלים 1/4. דוגמה: 2/7 + 3/7 = 5/7.',
+practice:[['איזה שבר שווה ל־1/2?',['2/3','2/4','3/5','1/3'],1,'מכפילים מונה ומכנה של 1/2 פי 2 ומקבלים 2/4.'],['כמה הם 2/5+1/5?',['3/10','2/5','3/5','1/5'],2,'המכנה שווה, מחברים מונים: 2+1=3.'],['מהו 6/8 בצמצום?',['3/4','2/4','1/8','4/6'],0,'מחלקים מונה ומכנה ב־2: 6/8=3/4.'],['איזה שבר גדול יותר?',['1/4','3/4','שווים','אי אפשר לדעת'],1,'בעלי מכנה שווה: 3 חלקים גדולים מ־1 חלק.'],['כמה הם 3/4 של 20?',['5','10','15','16'],2,'רבע מ־20 הוא 5; שלושה רבעים הם 15.']]},
+{id:'decimal',name:'מספרים עשרוניים',icon:'💧',desc:'עשיריות, מאיות, השוואה, חיבור וחיסור.',
+explain:'הספרה הראשונה אחרי הנקודה היא עשיריות, והשנייה היא מאיות. למשל 3.47 הם 3 שלמים, 4 עשיריות ו־7 מאיות. בהשוואה אפשר להוסיף אפסים מימין: 2.5 = 2.50. בחיבור וחיסור מסדרים את הנקודות העשרוניות זו מתחת לזו.',
+example:'דוגמה: 2.35+1.4 = 2.35+1.40 = 3.75. דוגמה: 5−2.7 = 5.0−2.7 = 2.3.',
+practice:[['מה גדול יותר?',['0.7','0.65','שווים','אי אפשר לדעת'],0,'0.70 גדול מ־0.65 כי 70 מאיות גדולות מ־65 מאיות.'],['כמה הם 1.25+0.5?',['1.30','1.75','1.30','1.80'],1,'1.25+0.50=1.75.'],['מה ערך הספרה 6 במספר 4.62?',['6 שלמים','6 עשיריות','6 מאיות','60 עשיריות'],1,'הספרה הראשונה אחרי הנקודה מייצגת עשיריות.'],['כמה הם 3.8−1.25?',['2.45','2.55','1.55','2.65'],1,'3.80−1.25=2.55.'],['איזה מספר שווה ל־0.4?',['0.04','4.0','0.40','0.004'],2,'אפסים מימין לחלק העשרוני אינם משנים את ערך המספר.']]},
+{id:'geometry',name:'גיאומטריה וצורות',icon:'📐',desc:'זוויות, משולשים, מרובעים, מקבילות, מאונכות ואלכסונים.',
+explain:'זווית ישרה היא 90°, זווית חדה קטנה מ־90° וזווית קהה גדולה מ־90° וקטנה מ־180°. סכום זוויות במשולש הוא 180° ובמרובע 360°. במלבן כל הזוויות ישרות והצלעות הנגדיות שוות. בריבוע כל הצלעות שוות וכל הזוויות ישרות. במקבילית הצלעות הנגדיות מקבילות ושוות. במעוין כל הצלעות שוות.',
+example:'דוגמה: אם במשולש שתי זוויות הן 60° ו־50°, הזווית השלישית היא 180−110=70°. אלכסון מחבר שני קודקודים שאינם סמוכים.',
+practice:[['כמה מעלות סכום הזוויות במשולש?',['90°','180°','270°','360°'],1,'סכום הזוויות הפנימיות בכל משולש הוא 180°.'],['כמה מעלות סכום הזוויות במרובע?',['180°','270°','360°','90°'],2,'אפשר לחלק מרובע לשני משולשים: 180+180=360.'],['איזו צורה בעלת 4 צלעות שוות ו־4 זוויות ישרות?',['מלבן','מעוין','ריבוע','טרפז'],2,'ריבוע מקיים את שתי התכונות.'],['מהי זווית של 120°?',['חדה','ישרה','קהה','שטוחה'],2,'זווית קהה גדולה מ־90° וקטנה מ־180°.'],['כמה אלכסונים יש במרובע?',['1','2','3','4'],1,'במרובע יש שני זוגות של קודקודים נגדיים ולכן שני אלכסונים.']]},
+{id:'measurement',name:'מדידות: היקף ושטח',icon:'📏',desc:'יחידות אורך, היקף, שטח מלבן וריבוע והמרות פשוטות.',
+explain:'היקף הוא אורך הקו שמקיף את הצורה. שטח הוא גודל המשטח שבתוכה. היקף מלבן: מחברים את כל הצלעות, או 2×(אורך+רוחב). שטח מלבן: אורך×רוחב. שטח ריבוע: צלע×צלע. אורך מודדים בס״מ, מ׳ וכדומה; שטח מודדים בסמ״ר או במ״ר.',
+example:'דוגמה: מלבן שאורכו 8 ס״מ ורוחבו 3 ס״מ: היקף 2×(8+3)=22 ס״מ; שטח 8×3=24 סמ״ר.',
+practice:[['מלבן באורך 7 וברוחב 3. מה שטחו?',['10','20','21','24'],2,'שטח מלבן = אורך כפול רוחב: 7×3=21.'],['ריבוע שצלעו 5 ס״מ. מה היקפו?',['10','20','25','15'],1,'היקף ריבוע = 4×צלע = 4×5=20 ס״מ.'],['מה יחידת מדידה מתאימה לשטח?',['ס״מ','מטר','סמ״ר','ליטר'],2,'שטח מודדים ביחידות ריבועיות, למשל סמ״ר.'],['כמה סנטימטרים יש במטר אחד?',['10','100','1,000','50'],1,'מטר אחד שווה ל־100 סנטימטרים.'],['ריבוע שצלעו 4 ס״מ. מה שטחו?',['8 סמ״ר','12 סמ״ר','16 סמ״ר','20 סמ״ר'],2,'שטח ריבוע = צלע כפול צלע: 4×4=16.']]},
+{id:'data',name:'נתונים, טבלאות וממוצע',icon:'📊',desc:'קריאת טבלאות ודיאגרמות, שכיח וממוצע פשוט.',
+explain:'טבלה ודיאגרמה עוזרות לארגן מידע ולהשוות כמויות. השכיח הוא הערך שמופיע הכי הרבה פעמים. ממוצע מחשבים על ידי סכום כל הערכים וחלוקה במספר הערכים.',
+example:'דוגמה: הציונים 6, 8, 10. הסכום הוא 24 ויש 3 ציונים, לכן הממוצע 24÷3=8. אם המספר 4 מופיע הכי הרבה פעמים – הוא השכיח.',
+practice:[['מה הממוצע של 4, 6, 8?',['5','6','7','8'],1,'מחברים: 18. מחלקים ב־3 ומקבלים 6.'],['מהו השכיח בסדרה 2, 3, 3, 5, 7?',['2','3','5','7'],1,'3 מופיע פעמיים, יותר מכל מספר אחר.'],['בטבלה: 5 תלמידים בחרו תפוח ו־3 בננה. כמה בחרו יחד?',['2','5','8','15'],2,'מחברים את הכמויות: 5+3=8.'],['מהו הממוצע של 10 ו־14?',['10','11','12','13'],2,'(10+14)÷2=12.'],['איזה ייצוג מתאים להשוואת כמויות בין קטגוריות?',['דיאגרמת עמודות','סרגל בלבד','שעון','מפה'],0,'דיאגרמת עמודות מאפשרת להשוות כמויות בין קטגוריות.']]},
+{id:'word',name:'בעיות מילוליות ואסטרטגיות',icon:'🧠',desc:'הבנת נתונים, בחירת פעולה, אומדן ובדיקת תשובה.',
+explain:'קוראים את השאלה עד הסוף, מסמנים מה ידוע ומה מבקשים למצוא, בוחרים פעולה מתאימה, פותרים ובודקים אם התשובה הגיונית. מילים כמו ״ביחד״ עשויות לרמוז על חיבור, ״נשאר״ על חיסור, ״פי״ על כפל ו״מחלקים שווה בשווה״ על חילוק – אבל תמיד מבינים את הסיפור ולא מסתמכים רק על מילת רמז.',
+example:'דוגמה: בכיתה 28 תלמידים. מתחלקים ל־4 קבוצות שוות. בכל קבוצה 28÷4=7 תלמידים.',
+practice:[['24 עוגיות חולקו שווה בשווה ל־6 ילדים. כמה קיבל כל ילד?',['3','4','5','6'],1,'מחלקים 24 ב־6 ומקבלים 4 עוגיות לכל ילד.'],['מחברת עולה 7 שקלים. כמה עולות 5 מחברות?',['12','30','35','40'],2,'כופלים מחיר אחד במספר המחברות: 7×5=35.'],['לאורי היו 50 שקלים והוא קנה משחק ב־32. כמה נשארו?',['18','22','28','82'],0,'מחסרים: 50−32=18.'],['יש 3 ארגזים ובכל אחד 12 תפוחים. כמה תפוחים?',['15','24','36','39'],2,'3 קבוצות של 12: 3×12=36.'],['מה כדאי לעשות בסוף פתרון בעיה?',['לנחש','לבדוק אם התשובה הגיונית','למחוק את הדרך','להתעלם מהיחידות'],1,'בדיקה עוזרת לגלות טעויות ולוודא שהתשובה מתאימה לשאלה.']]}
+];
+let stats=loadStats(),quiz=null;
+function loadStats(){try{return JSON.parse(localStorage.getItem('mathGrade5')||'{"points":0,"done":[],"last":null}') }catch(e){return {points:0,done:[],last:null}}}
+function save(){localStorage.setItem('mathGrade5',JSON.stringify(stats));renderStats()}
+function renderStats(){document.getElementById('points').textContent=stats.points;document.getElementById('done').textContent=stats.done.length;document.getElementById('last').textContent=stats.last===null?'—':stats.last+'%'}
+function page(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page));
+function renderTopics(){let cards=topics.map(t=>`<article class="tile"><h3>${t.icon} ${t.name}</h3><p class="muted">${t.desc}</p><button class="primary" onclick="openLesson('${t.id}')">לשיעור ←</button></article>`).join('');document.getElementById('map').innerHTML=cards;document.getElementById('lessons').innerHTML=cards;document.getElementById('practiceTopics').innerHTML=topics.map(t=>`<article class="tile"><h3>${t.icon} ${t.name}</h3><button class="primary" onclick="startPractice('${t.id}')">תרגול בנושא</button></article>`).join('')}
+function openLesson(id){let t=topics.find(x=>x.id===id),v=document.getElementById('lessonView');v.classList.remove('hidden');v.innerHTML=`<h2>${t.icon} ${t.name}</h2><p>${t.explain}</p><div class="callout"><b>דוגמה פתורה:</b><br>${t.example}</div><p><b>טיפ:</b> נסו להסביר במילים שלכם את הדרך לפתרון. אם קשה, קראו שוב את ההסבר ופתרו את הדוגמה על דף.</p><div class="actions"><button class="primary" onclick="startPractice('${id}')">עוברים לתרגול ←</button><button onclick="document.getElementById('lessonView').classList.add('hidden')">סגירה</button></div>`;v.scrollIntoView({behavior:'smooth'})}
+function startPractice(id){let t=topics.find(x=>x.id===id);startQuiz('practice',t.practice,t.name);page('practice')}
+function startQuiz(kind,questions=null,label=''){let all=questions||topics.flatMap(t=>t.practice.map(q=>[...q,t.name]));if(kind==='game'||kind==='exam'){all=shuffle(all);all=all.slice(0,kind==='exam'?20:10)}quiz={kind,questions:all,index:0,score:0,review:[],label};['practice','game','exam'].forEach(k=>{let q=document.getElementById(k+'Quiz'),r=document.getElementById(k+'Result');if(q)q.classList.add('hidden');if(r)r.classList.add('hidden')});let start=document.getElementById(kind==='game'?'gameStart':kind==='exam'?'examStart':null);if(start)start.classList.add('hidden');let box=document.getElementById(kind+'Quiz');box.classList.remove('hidden');renderQ()}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function renderQ(){let q=quiz.questions[quiz.index],box=document.getElementById(quiz.kind+'Quiz'),total=quiz.questions.length;box.innerHTML=`<div class="muted">${quiz.label|| (quiz.kind==='exam'?'מבחן מסכם':'אתגר מעורב')} · שאלה ${quiz.index+1} מתוך ${total}</div><div class="bar"><span style="width:${quiz.index/total*100}%"></span></div><div class="q">${q[0]}</div><div class="answers">${q[1].map((a,i)=>`<button class="answer" onclick="answer(${i})">${['א','ב','ג','ד'][i]}. ${a}</button>`).join('')}</div><div id="feedback"></div><div class="actions"><button id="next" class="primary hidden" onclick="nextQ()">${quiz.index===total-1?'לסיום':'לשאלה הבאה ←'}</button></div>`}
+function answer(i){let q=quiz.questions[quiz.index],ok=i===q[2];if(ok)quiz.score++;quiz.review.push({q,chosen:i,ok});document.querySelectorAll('.answer').forEach((b,j)=>{b.disabled=true;if(j===q[2])b.classList.add('correct');else if(j===i)b.classList.add('wrong')});let f=document.getElementById('feedback');f.className='feedback '+(ok?'good':'bad');f.innerHTML=`<b>${ok?'מצוין! תשובה נכונה 🌟':'לא נורא, לומדים גם מטעויות 💪'}</b><br>התשובה הנכונה: ${q[1][q[2]]}<br>${q[3]}`;document.getElementById('next').classList.remove('hidden')}
+function nextQ(){quiz.index++;if(quiz.index<quiz.questions.length)renderQ();else finish()}
+function finish(){let pct=Math.round(quiz.score/quiz.questions.length*100),kind=quiz.kind;stats.points+=quiz.score*(kind==='game'?10:kind==='exam'?5:2);if(kind==='practice'&&!stats.done.includes(quiz.label))stats.done.push(quiz.label);if(kind==='exam')stats.last=pct;save();let box=document.getElementById(kind+'Quiz'),res=document.getElementById(kind+'Result');box.classList.add('hidden');res.classList.remove('hidden');let title=pct>=90?'אלוף אמיתי! 🏆':pct>=75?'כל הכבוד! ⭐':pct>=60?'התקדמות יפה! 💪':'ממשיכים להתאמן! 📚';let rec=quiz.review.filter(x=>!x.ok).map(x=>x.q[4]||'חזרה על הנושא').filter((x,i,a)=>a.indexOf(x)===i);res.innerHTML=`<h2>${kind==='exam'?'תוצאות המבחן':kind==='game'?'סיימתם את האתגר!':'סיום התרגול!'}</h2><div class="stats"><div class="stat"><b>${quiz.score}/${quiz.questions.length}</b>תשובות נכונות</div><div class="stat"><b>${pct}%</b>ציון</div><div class="stat"><b>${title}</b>הערכה</div></div><h3 style="margin-top:18px">בדיקת תשובות והסברים</h3>${quiz.review.map((r,i)=>`<div class="tile" style="margin:9px 0"><b>${i+1}. ${r.q[0]}</b><p>${r.ok?'✅ נכון':'❌ לא מדויק'} · התשובה: ${r.q[1][r.q[2]]}</p><p class="muted">${r.q[3]}</p></div>`).join('')}<div class="actions"><button class="primary" onclick="restart('${kind}')">תרגול נוסף</button><button onclick="page('home')">חזרה לראשי</button></div>`}
+function restart(k){if(k==='practice')startPractice(quiz.label&&topics.find(t=>t.name===quiz.label)?topics.find(t=>t.name===quiz.label).id:topics[0].id);else startQuiz(k)}
+renderTopics();renderStats();
+</script></body></html>
